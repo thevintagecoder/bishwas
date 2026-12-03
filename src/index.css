@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Only the Bishwas palette exists: Tailwind's default colours are switched off. */
+@theme {
+  --color-*: initial;
+  --color-ink: #0B2545;
+  --color-blue-700: #13428A;
+  --color-blue-500: #2F6FD0;
+  --color-blue-300: #8DB6EC;
+  --color-mist: #EAF2FB;
+  --color-white: #FFFFFF;
+  --color-slate: #5B6B82;
+  --color-good: #2E8B6E;
+  --color-caution: #C98A1B;
+  --color-risk: #C2473A;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Serif Bengali", Georgia, serif;
+  --font-bn: "Noto Sans Bengali", "Inter", sans-serif;
+  --font-bn-serif: "Noto Serif Bengali", "Fraunces", serif;
+
+  --radius-card: 14px;
+  --ease-calm: cubic-bezier(0.33, 0, 0.2, 1);
+
+  --shadow-booklet: 0 18px 40px -18px rgb(11 37 69 / 0.45), 0 2px 6px rgb(11 37 69 / 0.12);
+  --shadow-modal: 0 24px 60px -20px rgb(11 37 69 / 0.4);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  :lang(bn) { line-height: 1.6; }
+  h1, h2, h3, .font-display { @apply font-serif; }
+  :lang(bn) h1, :lang(bn) h2, :lang(bn) h3, :lang(bn) .font-display { font-family: var(--font-bn-serif); }
+  :focus-visible { outline: 2px solid var(--color-blue-500); outline-offset: 2px; border-radius: 6px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium transition-colors duration-300;
+  }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium transition-colors duration-300 bg-blue-700 text-white hover:bg-ink; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium transition-colors duration-300 bg-white text-blue-700 border border-blue-300 hover:bg-mist; }
+  .card { @apply rounded-[14px] bg-white; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-blue-700; }
+  /* faint ruled lines for the khata ledger */
+  .ledger-lines {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 55px, rgb(141 182 236 / 0.35) 55px, rgb(141 182 236 / 0.35) 56px);
+  }
+}
+
+/* ---- motion: calm, slow, once ---- */
+@keyframes thread-draw { to { stroke-dashoffset: 0; } }
+@keyframes stitch-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.anim-thread { animation: thread-draw 1600ms var(--ease-calm) 200ms forwards; }
+.anim-stitch { opacity: 0; animation: stitch-in 450ms var(--ease-calm) forwards; }
+.anim-rise { animation: rise-in 450ms var(--ease-calm) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
