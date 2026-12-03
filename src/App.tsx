@@ -1,23 +1,13 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { DemoProvider } from './state/DemoContext'
-import { LangProvider } from './i18n/LangContext'
-import PrototypeBadge from './components/PrototypeBadge'
+import Landing from './pages/Landing'
 
 export default function App() {
   return (
     <DemoProvider>
       <Routes>
-        <Route
-          path="*"
-          element={
-            <LangProvider initial="en">
-              <main className="p-8">
-                <h1 className="text-4xl text-ink">Bishwas · বিশ্বাস</h1>
-                <PrototypeBadge />
-              </main>
-            </LangProvider>
-          }
-        />
+        <Route path="/" element={<Landing />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </DemoProvider>
   )
