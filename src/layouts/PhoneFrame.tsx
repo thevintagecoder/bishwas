@@ -75,7 +75,7 @@ function PhoneInner() {
             <LangToggle />
           </div>
 
-          <div ref={scroller} className="relative flex-1 overflow-y-auto overscroll-contain">
+          <div ref={scroller} className="flex-1 overflow-y-auto overscroll-contain">
             <Outlet />
           </div>
 
