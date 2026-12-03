@@ -10,6 +10,12 @@ import Passport from './pages/app/Passport'
 import Circle from './pages/app/Circle'
 import Loans from './pages/app/Loans'
 import SecondLook from './pages/app/SecondLook'
+import LenderLayout from './layouts/LenderLayout'
+import Applicants from './pages/lender/Applicants'
+import ApplicantDetail from './pages/lender/ApplicantDetail'
+import Circles from './pages/lender/Circles'
+import Warnings from './pages/lender/Warnings'
+import Fairness from './pages/lender/Fairness'
 
 export default function App() {
   return (
@@ -26,6 +32,14 @@ export default function App() {
           <Route path="circle" element={<Circle />} />
           <Route path="loans" element={<Loans />} />
           <Route path="second-look" element={<SecondLook />} />
+        </Route>
+        <Route path="/lender" element={<LenderLayout />}>
+          <Route index element={<Navigate to="/lender/applicants" replace />} />
+          <Route path="applicants" element={<Applicants />} />
+          <Route path="applicants/:id" element={<ApplicantDetail />} />
+          <Route path="circles" element={<Circles />} />
+          <Route path="warnings" element={<Warnings />} />
+          <Route path="fairness" element={<Fairness />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
