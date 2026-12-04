@@ -29,6 +29,7 @@ Bishwas never holds money or gives loans. The partner lender lends, and the mone
 | Loans | Two fictional lenders; normal (amount, fee, total) or Shariah (Murabaha) offers; loan ladder ৳3,000 → ৳5,000 → ৳8,000 |
 | Second Look | Flagged state, add proof, "Sent for human review at the lender" |
 | Lender: Applicants | Table + detail for Rahima (712, clean), Karim (430, fake-records flag), Jamal (Second Look → human review); Approve / Review / Decline |
+| Lender: Abdul Malek (Assisted mode) | A 63-year-old grocer with no smartphone or mobile wallet, onboarded by a field officer. Assisted mode builds his proof from supplier and customer SMS replies on a basic phone, cash-paid bills, a field visit, his paper khata and neighbours' vouches. He starts on a smaller ৳3,000 step (score 561, Fair) and is paid in cash through the partner MFI: never rejected for lack of data |
 | Lender: Circles, Early warnings, Fairness | Circle health incl. a suspicious circle, sales-drop warnings with actions, approval-rate charts by gender and district |
 
 ### Design

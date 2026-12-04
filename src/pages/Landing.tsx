@@ -12,7 +12,7 @@ import Logo from '../components/Logo'
 import RiverDivider from '../components/RiverDivider'
 import StitchCard from '../components/StitchCard'
 import CreditPassport from '../components/CreditPassport'
-import { TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen, ManyMore } from '../components/Illustrations'
+import { TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen, ManyMore, FeaturePhone } from '../components/Illustrations'
 import TourBar from '../components/TourBar'
 
 export default function Landing() {
@@ -193,7 +193,7 @@ function LandingInner() {
   )
 }
 
-const whoIllustrations = [TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen]
+const whoIllustrations = [TeaStall, Rickshaw, VegCart, VillageShop, FeaturePhone, SmallFactory, SewingMachine, FishingBoat, Hen]
 
 /**
  * "Who it serves" as a slow, endless strip: each trade passes by in turn and the

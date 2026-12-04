@@ -12,13 +12,13 @@ const toneStyle: Record<Tone, { bg: string; fg: string }> = {
 }
 
 /** Status pill. Status colours are used ONLY here (badges and flags). */
-export function StatusPill({ tone, children, icon, className = '' }: { tone: Tone; children: ReactNode; icon?: ReactNode; className?: string }) {
+export function StatusPill({ tone, children, icon, className = '', wrap = false }: { tone: Tone; children: ReactNode; icon?: ReactNode; className?: string; wrap?: boolean }) {
   const s = toneStyle[tone]
   const defaultIcon =
     tone === 'good' ? <CheckCircle2 size={14} /> : tone === 'caution' ? <CircleDot size={14} /> : tone === 'risk' ? <AlertTriangle size={14} /> : null
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-ink whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-ink ${wrap ? 'max-w-full' : 'whitespace-nowrap'} ${className}`}
       style={{ background: s.bg, boxShadow: `inset 0 0 0 1px ${s.fg}` }}
     >
       <span style={{ color: s.fg }} className="inline-flex" aria-hidden>

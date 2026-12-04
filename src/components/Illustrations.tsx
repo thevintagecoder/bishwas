@@ -124,3 +124,15 @@ export function ManyMore({ className = 'w-40', title = 'And many more' }: P) {
     </svg>
   )
 }
+
+export function FeaturePhone({ className = 'w-40', title = 'Basic keypad phone' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <path d="M62 14 H98 Q106 14 106 22 V104 Q106 112 98 112 H62 Q54 112 54 104 V22 Q54 14 62 14 Z" />
+      <path d="M62 24 H98 V56 H62 Z" />
+      <path d="M68 34 h20 M68 42 h14" strokeDasharray="3 2" />
+      <path d="M66 66 h6 M77 66 h6 M88 66 h6 M66 76 h6 M77 76 h6 M88 76 h6 M66 86 h6 M77 86 h6 M88 86 h6 M77 96 h6" />
+      <path d="M116 30 q8 8 0 16 M124 24 q14 14 0 28" strokeDasharray="3 3" />
+    </svg>
+  )
+}

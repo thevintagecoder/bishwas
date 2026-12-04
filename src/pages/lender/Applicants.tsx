@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Headset } from 'lucide-react'
 import { useLang } from '../../i18n/LangContext'
 import { lender as S } from '../../i18n/strings'
 import { applicants, applicantsSummary } from '../../data/applicants'
@@ -50,6 +50,11 @@ export default function Applicants() {
                     <Link to={`/lender/applicants/${a.id}`} className="font-semibold text-ink hover:text-blue-700" onClick={(e) => e.stopPropagation()}>
                       {t(a.name)}
                     </Link>
+                    {a.assisted && (
+                      <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-blue-500 px-2 py-0.5 align-middle text-[11px] font-semibold text-blue-700">
+                        <Headset size={12} className="text-blue-500" /> {t(S.assisted)}
+                      </span>
+                    )}
                     <div className="text-xs text-slate">{t(a.business)}</div>
                   </td>
                   <td className="px-4 py-3 text-ink">{t(a.area)}</td>

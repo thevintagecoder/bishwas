@@ -1,12 +1,17 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, BadgeCheck, Check, UserSearch, X, Undo2, ThumbsUp, ArrowUpRight, AlertTriangle, BookOpenText, Smartphone, Zap } from 'lucide-react'
+import {
+  ArrowLeft, BadgeCheck, Check, UserSearch, X, Undo2, ThumbsUp, ArrowUpRight, AlertTriangle, BookOpenText, Smartphone, Zap,
+  Headset, Wallet, Truck, Users, MapPin, CircleDot, Landmark, CheckCircle2, Minus, Clock3, Lock, Info, Banknote,
+} from 'lucide-react'
 import { useLang } from '../../i18n/LangContext'
 import { lender as S } from '../../i18n/strings'
-import { applicants } from '../../data/applicants'
+import { applicants, type Applicant, type ProofSource } from '../../data/applicants'
 import { useDemo } from '../../state/DemoContext'
 import ScoreGauge from '../../components/ScoreGauge'
 import StitchCard from '../../components/StitchCard'
 import { StatusPill, type Tone } from '../../components/TrustBadge'
+import SmsPhone from '../../components/SmsPhone'
+import { VillageShop } from '../../components/Illustrations'
 
 const crossIcons = [BookOpenText, Smartphone, Zap]
 
@@ -16,7 +21,7 @@ export default function ApplicantDetail() {
   const { decisions, setDecision } = useDemo()
   const a = applicants.find((x) => x.id === id)
   if (!a) return <Navigate to="/lender/applicants" replace />
-  const decision = decisions[a.id] ?? (a.preset === 'review' ? 'review' : 'pending')
+  const decision = decisions[a.id] ?? a.preset ?? 'pending'
   const stitch = a.flags.some((f) => f.tone === 'risk') ? 'risk' : a.flags.length ? 'caution' : 'blue-300'
 
   return (
@@ -27,17 +32,40 @@ export default function ApplicantDetail() {
 
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-ink">{t(a.name)}</h1>
+          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-3xl font-semibold text-ink">
+            {t(a.name)}
+            {a.assisted && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-blue-500 px-2.5 py-0.5 font-sans text-xs font-semibold text-blue-700">
+                <Headset size={13} className="text-blue-500" /> {t(S.assisted)}
+              </span>
+            )}
+          </h1>
           <p className="text-slate">
+            {a.age ? `${n(a.age)} ${t(S.years)} · ` : ''}
             {t(a.business)} · {t(a.area)} · {t(S.requested)} <b className="text-ink">{tk(a.requested)}</b>
           </p>
         </div>
         {a.passportValid && (
-          <StatusPill tone="good" icon={<BadgeCheck size={15} />} className="px-3 py-1.5 text-sm">
+          <StatusPill tone="good" icon={<BadgeCheck size={15} />} className="px-3 py-1.5 text-sm" wrap>
             {t(S.verifiedPassport)}
           </StatusPill>
         )}
       </div>
+
+      {a.assisted && (
+        <StitchCard tone="mist" stitch="blue-500" className="mt-5 p-4 md:p-5">
+          <div className="flex gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-blue-700">
+              <Headset size={22} strokeWidth={1.6} />
+            </span>
+            <div>
+              <div className="eyebrow">{t(S.assistedMode)}</div>
+              <p className="mt-0.5 text-base font-semibold text-ink">{t(a.assisted.banner)}</p>
+              <p className="text-sm text-slate">{t(a.assisted.phone)}</p>
+            </div>
+          </div>
+        </StitchCard>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
         {/* left: score + trust */}
@@ -45,7 +73,7 @@ export default function ApplicantDetail() {
           <StitchCard stitch={stitch} className="p-6 text-center">
             <ScoreGauge scoreLabel={n(a.score)} maxLabel={n(900)} caption={t(a.band)} fill={a.fill} size={190} />
             <div className="mt-3">
-              <StatusPill tone={a.status.tone}>{t(a.status.label)}</StatusPill>
+              <StatusPill tone={a.status.tone} wrap>{t(a.status.label)}</StatusPill>
             </div>
           </StitchCard>
 
@@ -79,7 +107,7 @@ export default function ApplicantDetail() {
         {/* right */}
         <div className="space-y-6">
           <section className="rounded-[14px] border border-mist p-5">
-            <h2 className="text-lg font-semibold text-ink">{t(S.reasons)}</h2>
+            <h2 className="text-lg font-semibold text-ink">{a.assisted ? t(S.whyScore) : t(S.reasons)}</h2>
             <ul className="mt-3 space-y-3">
               {a.reasons.map((r, i) => (
                 <li key={i} className="flex gap-3">
@@ -93,6 +121,9 @@ export default function ApplicantDetail() {
             </ul>
           </section>
 
+          {a.assisted && <AssistedSections a={a} />}
+
+          {a.crossChecks && (
           <section className="rounded-[14px] border border-mist p-5">
             <h2 className="text-lg font-semibold text-ink">{t(S.crossCheck)}</h2>
             <p className="text-sm text-slate">{t(S.crossCheckSub)}</p>
@@ -113,6 +144,7 @@ export default function ApplicantDetail() {
               })}
             </div>
           </section>
+          )}
 
           <section className="rounded-[14px] border border-mist p-5">
             <h2 className="text-lg font-semibold text-ink">{t(S.flagList)}</h2>
@@ -167,8 +199,9 @@ export default function ApplicantDetail() {
                 <StatusPill
                   tone={decision === 'approved' ? 'good' : decision === 'review' ? 'caution' : 'risk'}
                   className="px-3 py-1.5 text-sm"
+                  wrap
                 >
-                  {decision === 'approved' ? t(S.approved) : decision === 'review' ? t(S.inReview) : t(S.declined)}
+                  {decision === 'approved' ? (a.assisted ? t(a.assisted.approvedText) : t(S.approved)) : decision === 'review' ? t(S.inReview) : t(S.declined)}
                 </StatusPill>
                 <button type="button" onClick={() => setDecision(a.id, 'pending')} className="inline-flex items-center gap-1 text-sm font-medium text-blue-700">
                   <Undo2 size={15} /> {t(S.reset)}
@@ -188,6 +221,106 @@ function ReasonIcon({ tone }: { tone: Tone }) {
   return (
     <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: `color-mix(in srgb, var(--color-${tone === 'neutral' ? 'blue-500' : tone}) 12%, white)`, color: `var(--color-${tone === 'neutral' ? 'blue-700' : tone})` }}>
       <Icon size={16} strokeWidth={1.8} />
+    </span>
+  )
+}
+
+const proofIcons: Record<ProofSource['icon'], typeof Wallet> = {
+  wallet: Wallet, truck: Truck, zap: Zap, users: Users, map: MapPin, book: BookOpenText, circle: CircleDot, landmark: Landmark,
+}
+
+/** Assisted mode: proof sources, phone confirmation, loan ladder and the no-rejection note. */
+function AssistedSections({ a }: { a: Applicant }) {
+  const { t, n, tk } = useLang()
+  const as = a.assisted!
+  return (
+    <>
+      <section className="rounded-[14px] border border-mist p-5">
+        <h2 className="text-lg font-semibold text-ink">{t(S.proofTitle)}</h2>
+        <ul className="mt-3 divide-y divide-mist">
+          {as.proofs.map((p, i) => {
+            const Icon = proofIcons[p.icon]
+            const muted = p.state === 'notUsed'
+            return (
+              <li key={i} className="flex gap-3 py-3">
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mist ${muted ? 'text-slate' : 'text-blue-700'}`}>
+                  <Icon size={18} strokeWidth={1.7} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <span className={`font-semibold ${muted ? 'text-slate' : 'text-ink'}`}>{t(p.source)}</span>
+                    <ProofState state={p.state} />
+                  </div>
+                  <p className={`text-sm ${muted ? 'text-slate' : 'text-ink'}`}>{t(p.detail)}</p>
+                  {p.icon === 'map' && (
+                    <figure className="mt-2 inline-block">
+                      <div className="relative w-40 rounded-xl border-[1.5px] border-dashed border-blue-300 bg-mist p-2">
+                        <VillageShop className="w-full" title={t(S.fieldPhoto)} />
+                        <MapPin size={18} className="absolute top-2 right-2 text-blue-700" aria-hidden />
+                      </div>
+                      <figcaption className="mt-1 text-xs text-slate">{t(S.fieldPhoto)}</figcaption>
+                    </figure>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="grid items-center gap-5 rounded-[14px] border border-mist p-5 sm:grid-cols-[auto_1fr]">
+        <SmsPhone message={t(as.sms)} label={t(as.smsCaption)} />
+        <p className="text-center text-base text-ink sm:text-left">{t(as.smsCaption)}</p>
+      </section>
+
+      <section className="rounded-[14px] border border-mist p-5">
+        <h2 className="text-lg font-semibold text-ink">{t(S.ladder)}</h2>
+        <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {as.ladder.map((step, i) => (
+            <li
+              key={i}
+              className={`rounded-xl p-3 ${step.current ? 'bg-blue-700 text-white' : 'border-[1.5px] border-dashed border-blue-300 bg-white text-ink'}`}
+            >
+              <div className={`flex items-center gap-1 text-xs ${step.current ? 'text-blue-300' : 'text-slate'}`}>
+                {step.current ? <Check size={13} /> : <Lock size={12} />}
+                {step.current ? t(S.ladderNow) : n(i + 1)}
+              </div>
+              <div className="mt-1 font-serif text-2xl font-semibold">{tk(step.amount)}</div>
+              {!step.current && <div className="mt-1 text-xs leading-snug text-slate">{t(S.ladderNext)}</div>}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 flex items-center gap-2 text-sm text-ink">
+          <Banknote size={18} className="shrink-0 text-blue-700" />
+          {t(S.payout)}: <b>{t(as.payout)}</b>
+        </p>
+      </section>
+
+      <div className="flex gap-3 rounded-[14px] bg-mist p-5">
+        <Info size={20} className="mt-0.5 shrink-0 text-blue-700" />
+        <p className="text-base font-medium text-ink">{t(as.note)}</p>
+      </div>
+    </>
+  )
+}
+
+function ProofState({ state }: { state: ProofSource['state'] }) {
+  const { t } = useLang()
+  if (state === 'verified')
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+        <CheckCircle2 size={15} className="text-good" /> {t(S.proofVerified)}
+      </span>
+    )
+  if (state === 'pending')
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+        <Clock3 size={15} className="text-caution" /> {t(S.proofPending)}
+      </span>
+    )
+  return (
+    <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate">
+      <Minus size={15} /> {t(S.proofNotUsed)}
     </span>
   )
 }
