@@ -84,9 +84,11 @@ function LandingInner() {
             expires={t(passport.expires)}
             verifiedLabel={t(A.verified)}
             passportNo={passport.number}
+            limitLabel={t(A.loanLimit)}
+            limit={tk(passport.currentLimit)}
           />
           <div className="mt-4 text-center text-xs text-slate">
-            {t(S.freePaid)} · {tk(passport.currentLimit)}
+            {t(S.freePaid)}
           </div>
         </div>
       </section>

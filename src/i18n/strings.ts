@@ -98,6 +98,7 @@ export const app = s({
   issued: { bn: 'ইস্যু', en: 'Issued' },
   expires: { bn: 'মেয়াদ', en: 'Expires' },
   verified: { bn: 'যাচাইকৃত', en: 'Verified' },
+  loanLimit: { bn: 'এখনকার ঋণসীমা', en: 'Current loan limit' },
 })
 
 export const onboarding = s({

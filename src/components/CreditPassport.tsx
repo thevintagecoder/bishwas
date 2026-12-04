@@ -9,6 +9,9 @@ type Props = {
   bandLabel: string
   fill: number
   issuedLabel: string
+  /** optional extra field, e.g. "Current loan limit" */
+  limitLabel?: string
+  limit?: string
   issued: string
   expiresLabel: string
   expires: string
@@ -52,6 +55,12 @@ export default function CreditPassport(p: Props) {
                 <div className="text-blue-300">{p.expiresLabel}</div>
                 <div className="font-medium">{p.expires}</div>
               </div>
+              {p.limitLabel && p.limit && (
+                <div className="col-span-2 mt-2">
+                  <div className="text-blue-300">{p.limitLabel}</div>
+                  <div className="font-medium">{p.limit}</div>
+                </div>
+              )}
             </div>
           </div>
         </div>
