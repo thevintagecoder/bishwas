@@ -72,7 +72,12 @@ export const landing = s({
     { bn: 'রিকশাচালক ও মেরামতকারী', en: 'Rickshaw pullers & mechanics' },
     { bn: 'সবজি বিক্রেতা', en: 'Vegetable sellers' },
     { bn: 'গ্রামের মুদি দোকান', en: 'Village grocers' },
+    { bn: 'ক্ষুদ্র ও মাঝারি উদ্যোগ (SME)', en: 'Small & medium enterprises (SMEs)' },
+    { bn: 'দর্জি ও সেলাইকর্মী', en: 'Tailors & home sewing' },
+    { bn: 'জেলে', en: 'Fishers' },
+    { bn: 'হাঁস-মুরগি খামারি', en: 'Poultry farmers' },
   ],
+  whoMore: { bn: '…এবং আরও অনেকে', en: '…and many more' },
   footer: { bn: 'Aethermind ২০২৬ · BRAC University Computer Club · রাউন্ড ১ প্রোটোটাইপ। সব নাম ও সংখ্যা কাল্পনিক।', en: 'Aethermind 2026 · BRAC University Computer Club · Round 1 prototype. All names and numbers are fictional.' },
   freePaid: { bn: 'ঋণগ্রহীতার জন্য বিনামূল্যে · ঋণদাতার জন্য সাবস্ক্রিপশন', en: 'Free for borrowers · Paid dashboard for lenders' },
 })

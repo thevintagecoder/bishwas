@@ -63,7 +63,22 @@
 .anim-stitch { opacity: 0; animation: stitch-in 450ms var(--ease-calm) forwards; }
 .anim-rise { animation: rise-in 450ms var(--ease-calm) both; }
 
+/* "Who it serves" strip: two identical sets slide left by one set, then repeat seamlessly */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; display: block; width: auto; }
+  .marquee-set { flex-wrap: wrap; flex-shrink: 1; justify-content: center; row-gap: 2rem; }
+  .marquee-set > li { width: 11rem; }
+  .marquee-dup { display: none; }
+  .marquee { mask-image: none; -webkit-mask-image: none; }
+
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-delay: 0ms !important;

@@ -63,3 +63,64 @@ export function VillageShop({ className = 'w-40', title = 'Village shop' }: P) {
     </svg>
   )
 }
+
+export function SmallFactory({ className = 'w-40', title = 'Small enterprise workshop' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <path d="M8 104 H152" />
+      <path d="M16 104 V58 L44 42 V58 L72 42 V58 L100 42 V58 H144 V104" />
+      <path d="M118 58 V26 H130 V58" />
+      <path d="M124 20 q6 -5 0 -10 q-6 -5 0 -10" strokeDasharray="2 2" />
+      <path d="M28 72 h16 v12 h-16 z M58 72 h16 v12 h-16 z M88 72 h16 v12 h-16 z" />
+      <path d="M118 104 V80 H136 V104" />
+    </svg>
+  )
+}
+
+export function SewingMachine({ className = 'w-40', title = 'Tailor' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <path d="M20 96 H140 V104 H20 Z" />
+      <path d="M38 96 V50 Q38 40 48 40 H114 Q124 40 124 50 V66 H108 V58 H56 V96" />
+      <path d="M116 66 V82 M110 82 H122" />
+      <circle cx="48" cy="54" r="5" />
+      <path d="M116 82 Q96 92 64 88" strokeDasharray="3 3" />
+    </svg>
+  )
+}
+
+export function FishingBoat({ className = 'w-40', title = 'Fishing boat' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <path d="M18 74 H142 L124 92 H36 Z" />
+      <path d="M80 74 V24" />
+      <path d="M80 28 L114 68 H80" />
+      <path d="M36 74 L24 98 M30 86 h12" strokeDasharray="3 3" />
+      <path d="M8 104 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" />
+    </svg>
+  )
+}
+
+export function Hen({ className = 'w-40', title = 'Poultry farmer' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <path d="M46 88 Q38 62 60 54 Q64 36 80 40 Q92 44 88 58 Q108 50 116 66 Q120 90 94 96 H60 Q50 96 46 88 Z" />
+      <path d="M72 40 q2 -8 6 -4 q3 -7 7 0" />
+      <path d="M88 48 l8 3 l-8 3" />
+      <circle cx="80" cy="48" r="1.5" />
+      <path d="M68 96 V106 M86 96 V106 M60 106 h50" />
+      <ellipse cx="130" cy="98" rx="6" ry="8" />
+      <ellipse cx="144" cy="100" rx="5" ry="6.5" />
+    </svg>
+  )
+}
+
+/** The closing tile: a stitched "+" meaning there are many more trades. */
+export function ManyMore({ className = 'w-40', title = 'And many more' }: P) {
+  return (
+    <svg viewBox="0 0 160 120" className={className} role="img" aria-label={title} {...base}>
+      <circle cx="80" cy="60" r="40" strokeDasharray="5 4" />
+      <path d="M80 42 V78 M62 60 H98" />
+    </svg>
+  )
+}

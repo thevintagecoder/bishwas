@@ -12,7 +12,7 @@ import Logo from '../components/Logo'
 import RiverDivider from '../components/RiverDivider'
 import StitchCard from '../components/StitchCard'
 import CreditPassport from '../components/CreditPassport'
-import { TeaStall, Rickshaw, VegCart, VillageShop } from '../components/Illustrations'
+import { TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen, ManyMore } from '../components/Illustrations'
 import TourBar from '../components/TourBar'
 
 export default function Landing() {
@@ -169,16 +169,11 @@ function LandingInner() {
       </section>
 
       {/* Who */}
-      <section className="mx-auto max-w-6xl px-5 pb-10">
+      <section className="mx-auto max-w-6xl px-5">
         <h2 className="text-2xl font-semibold text-ink md:text-3xl">{t(S.who)}</h2>
-        <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {[TeaStall, Rickshaw, VegCart, VillageShop].map((Ill, i) => (
-            <figure key={i} className="text-center">
-              <Ill className="mx-auto w-32 md:w-40" title={t((S.whoList as { bn: string; en: string }[])[i])} />
-              <figcaption className="mt-2 text-slate">{t((S.whoList as { bn: string; en: string }[])[i])}</figcaption>
-            </figure>
-          ))}
-        </div>
+      </section>
+      <WhoMarquee />
+      <section className="mx-auto max-w-6xl px-5 pb-10">
         <div className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link to="/app/onboarding" className="btn-primary px-6 py-4 text-base">{t(S.ctaApp)} <ArrowRight size={18} /></Link>
           <Link to="/lender/applicants" className="btn-ghost px-6 py-4 text-base">{t(S.ctaLender)} <ArrowRight size={18} /></Link>
@@ -192,6 +187,40 @@ function LandingInner() {
         </div>
       </footer>
       <TourBar />
+    </div>
+  )
+}
+
+const whoIllustrations = [TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen]
+
+/**
+ * "Who it serves" as a slow, endless strip: each trade passes by in turn and the
+ * sequence ends with "…and many more" before it starts again. Pauses on hover.
+ * With reduced motion it becomes a still, wrapped grid.
+ */
+function WhoMarquee() {
+  const { t } = useLang()
+  const labels = S.whoList as { bn: string; en: string }[]
+  const items = (copy: number) => (
+    <ul className={`marquee-set flex shrink-0 items-start ${copy ? 'marquee-dup' : ''}`} aria-hidden={copy ? true : undefined}>
+      {whoIllustrations.map((Ill, i) => (
+        <li key={i} className="w-48 shrink-0 px-4 text-center md:w-56">
+          <Ill className="mx-auto w-32 md:w-40" title={t(labels[i])} />
+          <div className="mt-2 text-slate">{t(labels[i])}</div>
+        </li>
+      ))}
+      <li className="w-48 shrink-0 px-4 text-center md:w-56">
+        <ManyMore className="mx-auto w-32 md:w-40" title={t(S.whoMore)} />
+        <div className="mt-2 font-semibold text-blue-700">{t(S.whoMore)}</div>
+      </li>
+    </ul>
+  )
+  return (
+    <div className="marquee mt-6 overflow-hidden" role="region" aria-label={t(S.who)}>
+      <div className="marquee-track flex w-max">
+        {items(0)}
+        {items(1)}
+      </div>
     </div>
   )
 }
