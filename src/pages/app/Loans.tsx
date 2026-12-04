@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Moon, Wallet, Building2, CheckCircle2, Lock, Star, Package, HeartHandshake, Info } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Moon, Wallet, Building2, CheckCircle2, Lock, Star, Package, HeartHandshake, Info, FileText } from 'lucide-react'
 import { useLang } from '../../i18n/LangContext'
 import { loansS as S } from '../../i18n/strings'
 import { normalOffers, murabahaOffers, ladder, payoutNote } from '../../data/loans'
@@ -96,18 +96,18 @@ export default function Loans() {
       <section>
         <h2 className="text-xl font-semibold text-ink">{t(S.ladder)}</h2>
         <p className="text-sm text-slate">{t(S.ladderSub)}</p>
-        <div className="mt-4 flex items-end gap-2">
+        <div className="mt-4 flex items-end gap-1.5">
           {ladder.map((step, i) => (
             <div key={i} className="flex flex-1 flex-col items-center">
-              <div className="mb-1 text-center text-xs text-slate">{t(step.label)}</div>
+              <div className="mb-1 min-h-8 text-center text-[11px] leading-tight text-slate">{t(step.label)}</div>
               <div
                 className={`flex w-full flex-col items-center justify-start rounded-t-[12px] pt-3 ${
                   step.status === 'done' ? 'bg-blue-700 text-white' : step.status === 'current' ? 'border-[1.5px] border-b-0 border-dashed border-blue-700 bg-mist text-ink' : 'bg-mist text-slate'
                 }`}
-                style={{ height: 70 + i * 40 }}
+                style={{ height: 56 + i * 26 }}
               >
                 {step.status === 'done' ? <CheckCircle2 size={18} /> : step.status === 'locked' ? <Lock size={16} /> : <Star size={18} className="text-blue-700" />}
-                <div className="mt-1 font-serif text-xl font-semibold">{tk(step.amount)}</div>
+                <div className="mt-1 font-serif text-[13px] font-semibold sm:text-base">{tk(step.amount)}</div>
               </div>
             </div>
           ))}
@@ -115,6 +115,9 @@ export default function Loans() {
         <svg viewBox="0 0 100 2" preserveAspectRatio="none" className="h-[2px] w-full" aria-hidden>
           <line x1="0" y1="1" x2="100" y2="1" stroke="var(--color-blue-700)" strokeWidth="2" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
         </svg>
+        <Link to="/app/link" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 underline-offset-2 hover:underline">
+          <FileText size={15} /> {t(S.ladderDocs)}
+        </Link>
       </section>
 
       <p className="flex items-start gap-2 rounded-[14px] bg-mist p-4 text-sm text-ink">

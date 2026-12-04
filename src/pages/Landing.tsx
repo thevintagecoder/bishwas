@@ -14,6 +14,8 @@ import StitchCard from '../components/StitchCard'
 import CreditPassport from '../components/CreditPassport'
 import { TeaStall, Rickshaw, VegCart, VillageShop, SmallFactory, SewingMachine, FishingBoat, Hen, ManyMore, FeaturePhone } from '../components/Illustrations'
 import TourBar from '../components/TourBar'
+import { TagPill } from '../components/DocBits'
+import { docTiers, docsFootnote } from '../data/documents'
 
 export default function Landing() {
   return (
@@ -149,6 +151,56 @@ function LandingInner() {
             </StitchCard>
           ))}
         </div>
+      </section>
+
+      {/* Documents → loan limit */}
+      <section className="mx-auto max-w-6xl px-5 pb-14">
+        <div className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-500">{t(S.docsKicker)}</div>
+        <h2 className="mt-2 text-3xl font-semibold text-ink md:text-4xl">{t(S.docsTitle)}</h2>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate">{t(S.docsSub)}</p>
+
+        {/* table on wide screens */}
+        <table className="mt-8 hidden w-full text-left md:table">
+          <thead>
+            <tr className="border-b-2 border-ink text-xs uppercase tracking-[0.14em] text-ink">
+              <th className="py-3 pr-4 font-semibold">{t(S.docCol)}</th>
+              <th className="py-3 pr-4 font-semibold">{t(S.docGives)}</th>
+              <th className="py-3 pr-4 font-semibold">{t(S.docHow)}</th>
+              <th className="py-3 font-semibold">{t(S.docLimit)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {docTiers.map((d) => (
+              <tr key={d.id} className="border-b border-mist align-top">
+                <td className="py-4 pr-4">
+                  <div className="font-semibold text-ink">{t(d.name)}</div>
+                  <div className="mt-1"><TagPill tag={d.tag} /></div>
+                </td>
+                <td className="py-4 pr-4 text-slate">{t(d.gives)}</td>
+                <td className="py-4 pr-4 text-slate">{t(d.howUsed)}</td>
+                <td className={`py-4 ${d.unlocks ? 'font-semibold text-ink' : 'text-slate'}`}>{t(d.limit)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {/* stacked cards on phones */}
+        <ol className="mt-6 space-y-3 md:hidden">
+          {docTiers.map((d) => (
+            <li key={d.id} className="rounded-[14px] p-4 ring-1 ring-blue-300">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-ink">{t(d.name)}</span>
+                <TagPill tag={d.tag} />
+              </div>
+              <p className="mt-2 text-sm text-slate">{t(d.gives)}</p>
+              <p className="mt-1 text-sm text-slate">{t(d.howUsed)}</p>
+              <p className={`mt-2 text-sm ${d.unlocks ? 'font-semibold text-blue-700' : 'text-slate'}`}>{t(S.docLimit)}: {t(d.limit)}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-5 font-medium text-ink">{t(docsFootnote.top)}</p>
+        <p className="mt-1 text-sm text-slate">{t(docsFootnote.pilot)}</p>
       </section>
 
       <RiverDivider />

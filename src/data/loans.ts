@@ -49,10 +49,13 @@ export const murabahaOffers = [
   },
 ]
 
+/** Loan ladder: steps match the document limits (pilot settings). Typed in, not calculated. */
 export const ladder = [
-  { amount: 3000, status: 'done' as const, label: { bn: 'পরিশোধ হয়েছে ✓', en: 'Repaid ✓' } as L },
-  { amount: 5000, status: 'current' as const, label: { bn: 'এখন পাওয়া যাবে', en: 'Available now' } as L },
-  { amount: 8000, status: 'locked' as const, label: { bn: 'সময়মতো পরিশোধে খুলবে', en: 'Unlocks with on-time repayment' } as L },
+  { amount: 3000, status: 'done' as const, label: { bn: 'শোধ ✓', en: 'Repaid ✓' } as L },
+  { amount: 5000, status: 'current' as const, label: { bn: 'এখন', en: 'Now' } as L },
+  { amount: 10000, status: 'locked' as const, label: { bn: 'সময়মতো শোধে', en: 'Repay on time' } as L },
+  { amount: 20000, status: 'locked' as const, label: { bn: '+ অন্যান্য কাগজ', en: '+ other docs' } as L },
+  { amount: 50000, status: 'locked' as const, label: { bn: 'পাঁচটিই + রেকর্ড', en: 'All five + record' } as L },
 ]
 
 export const payoutNote: L = {

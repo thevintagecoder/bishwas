@@ -6,6 +6,8 @@ import {
 import { useLang } from '../../i18n/LangContext'
 import { lender as S } from '../../i18n/strings'
 import { applicants, type Applicant, type ProofSource } from '../../data/applicants'
+import { docTiers, applicantDocs, docsFootnote, type DocCheckState } from '../../data/documents'
+import { TagPill } from '../../components/DocBits'
 import { useDemo } from '../../state/DemoContext'
 import ScoreGauge from '../../components/ScoreGauge'
 import StitchCard from '../../components/StitchCard'
@@ -122,6 +124,8 @@ export default function ApplicantDetail() {
           </section>
 
           {a.assisted && <AssistedSections a={a} />}
+
+          {applicantDocs[a.id] && <DocsSection id={a.id} />}
 
           {a.crossChecks && (
           <section className="rounded-[14px] border border-mist p-5">
@@ -301,6 +305,49 @@ function AssistedSections({ a }: { a: Applicant }) {
         <p className="text-base font-medium text-ink">{t(as.note)}</p>
       </div>
     </>
+  )
+}
+
+function DocsSection({ id }: { id: string }) {
+  const { t } = useLang()
+  const rows = applicantDocs[id]
+  return (
+    <section className="rounded-[14px] border border-mist p-5">
+      <h2 className="text-lg font-semibold text-ink">{t(S.docsTitle)}</h2>
+      <p className="text-sm text-slate">{t(S.docsSub)}</p>
+      <ul className="mt-4 divide-y divide-mist">
+        {docTiers.map((tier, i) => (
+          <li key={tier.id} className="grid gap-1 py-3 sm:grid-cols-[1.1fr_1.6fr_auto] sm:items-center sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-ink">{t(tier.name)}</span>
+              <TagPill tag={tier.tag} />
+            </div>
+            <div className="text-sm text-slate">
+              {t(rows[i].note)}
+              <span className={`block text-xs ${tier.unlocks ? 'font-semibold text-blue-700' : ''}`}>{t(tier.limit)}</span>
+            </div>
+            <DocState state={rows[i].state} />
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-ink">{t(docsFootnote.fifty)} {t(S.docsFinal)}</p>
+    </section>
+  )
+}
+
+function DocState({ state }: { state: DocCheckState }) {
+  const { t } = useLang()
+  if (state === 'verified' || state === 'pending') return <ProofState state={state} />
+  if (state === 'flagged')
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
+        <AlertTriangle size={15} className="text-risk" /> {t(S.docFlagged)}
+      </span>
+    )
+  return (
+    <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate">
+      <Minus size={15} /> {t(S.docMissing)}
+    </span>
   )
 }
 

@@ -19,16 +19,16 @@ Bishwas never holds money or gives loans. The partner lender lends, and the mone
 
 | Area | What you can click through |
 |---|---|
-| Landing | Pitch, the problem, how it works (Record → Verify → Passport → Share → Loan), six features, SDG 8.10, **Demo tour** |
+| Landing | Pitch, the problem, how it works (Record → Verify → Passport → Share → Loan), six features, the **documents → loan limit** table, SDG 8.10 (also 3.8, 12.2), **Demo tour** |
 | Onboarding | Language, phone + NID (fake), Normal vs Shariah-compliant financing, "helped by an agent" toggle |
 | Home | Rahima's Credit Passport (712 / 900, Good), today's khata, circle status, a tip |
 | Khata | Ledger with trust badges (High / Medium / Low), voice entry demo, SMS-confirmed baki, Bangla/English numerals |
-| Proof of Reliability | Linked and "add to boost" sources. *Boost, never block: a missing bill never lowers your score.* |
+| Proof of Reliability | Five document tiers that raise the loan limit: utility bills (required, landlord copies accepted), medical costs (required, sizes the safe instalment), daily expenses (self-declared, up to ৳5,000), mobile-wallet history (if available, up to ৳10,000), other documents (optional, up to ৳20,000). ৳50,000 needs all five plus on-time repayment; the lender makes the final call. Limits are pilot settings |
 | Credit Passport | Score gauge, reasons, trust breakdown, how to improve, share by QR (expires in 7 days, can be withdrawn) |
 | Shathi Circle | 5 members on a stitched ring, 2-2-1 loan turns, on-time streak, Circle Fund, a private support card |
-| Loans | Two fictional lenders; normal (amount, fee, total) or Shariah (Murabaha) offers; loan ladder ৳3,000 → ৳5,000 → ৳8,000 |
+| Loans | Two fictional lenders; normal (amount, fee, total) or Shariah (Murabaha) offers; loan ladder ৳3,000 → ৳5,000 → ৳10,000 → ৳20,000 → ৳50,000 |
 | Second Look | Flagged state, add proof, "Sent for human review at the lender" |
-| Lender: Applicants | Table + detail for Rahima (712, clean), Karim (430, fake-records flag), Jamal (Second Look → human review); Approve / Review / Decline |
+| Lender: Applicants | Table + detail for Rahima (712, clean), Karim (430, fake-records flag), Jamal (Second Look → human review), each with a documents & loan-limit checklist; Approve / Review / Decline |
 | Lender: Abdul Malek (Assisted mode) | A 63-year-old grocer with no smartphone or mobile wallet, onboarded by a field officer. Assisted mode builds his proof from supplier and customer SMS replies on a basic phone, cash-paid bills, a field visit, his paper khata and neighbours' vouches. He starts on a smaller ৳3,000 step (score 561, Fair) and is paid in cash through the partner MFI: never rejected for lack of data |
 | Lender: Circles, Early warnings, Fairness | Circle health incl. a suspicious circle, sales-drop warnings with actions, approval-rate charts by gender and district |
 
@@ -63,7 +63,7 @@ Open the landing page and click **Start the 3-minute demo tour**. A bar at the b
 
 ```
 src/
-  data/         all hardcoded mock data (borrower, khata, circle, loans, applicants, lender, tour)
+  data/         all hardcoded mock data (borrower, khata, documents, circle, loans, applicants, lender, tour)
   i18n/         Bangla/English strings and the language context
   components/   stitch card, passport, score gauge, circle ring, illustrations, badges, modal, tour bar
   layouts/      PhoneFrame (borrower app) and LenderLayout (dashboard)
