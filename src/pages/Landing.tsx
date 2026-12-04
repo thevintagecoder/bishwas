@@ -199,7 +199,8 @@ function LandingInner() {
           ))}
         </ol>
 
-        <p className="mt-5 font-medium text-ink">{t(docsFootnote.top)}</p>
+        <p className="mt-6 rounded-[14px] bg-mist p-4 text-lg font-semibold text-ink">{t(docsFootnote.rule)}</p>
+        <p className="mt-4 font-medium text-ink">{t(docsFootnote.top)}</p>
         <p className="mt-1 text-sm text-slate">{t(docsFootnote.pilot)}</p>
       </section>
 

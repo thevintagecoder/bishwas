@@ -33,7 +33,7 @@ export const murabahaOffers = [
       bn: 'আমরা আপনার দোকানের জন্য ৳১০,০০০-এর মাল কিনে দিই; আপনি ৬ মাসে ৳১০,৬০০ পরিশোধ করবেন। নির্দিষ্ট দাম, কোনো সুদ নেই; দেরির জরিমানা দান করা হয়।',
       en: 'We buy ৳10,000 of shop stock for you; you pay ৳10,600 over 6 months; fixed price, no interest; late fees go to charity.',
     } as L,
-    note: { bn: 'শাপলা সাথী সার্কেলের জামিনে', en: 'Backed by your Shapla Shathi Circle' } as L,
+    note: { bn: 'সার্কেলের জামিনে ব্যতিক্রম: শাপলা সাথী সার্কেলের জামিন থাকায় ঋণদাতা আপনার ৳৫,০০০-এর ধাপের ওপরে দিচ্ছেন, তবে আপনার কাগজের সর্বোচ্চ ৳১০,০০০-এর মধ্যেই।', en: 'Circle-backed exception: because your Shapla Shathi Circle guarantees it, the lender goes above your ৳5,000 step, but still within your ৳10,000 document maximum.' } as L,
   },
   {
     id: 'agus-s',
@@ -53,9 +53,9 @@ export const murabahaOffers = [
 export const ladder = [
   { amount: 3000, status: 'done' as const, label: { bn: 'শোধ ✓', en: 'Repaid ✓' } as L },
   { amount: 5000, status: 'current' as const, label: { bn: 'এখন', en: 'Now' } as L },
-  { amount: 10000, status: 'locked' as const, label: { bn: 'সময়মতো শোধে', en: 'Repay on time' } as L },
-  { amount: 20000, status: 'locked' as const, label: { bn: '+ অন্যান্য কাগজ', en: '+ other docs' } as L },
-  { amount: 50000, status: 'locked' as const, label: { bn: 'পাঁচটিই + রেকর্ড', en: 'All five + record' } as L },
+  { amount: 10000, status: 'locked' as const, label: { bn: 'সময়মতো শোধ', en: 'Repay on time' } as L },
+  { amount: 20000, status: 'locked' as const, label: { bn: 'শোধ + অন্যান্য কাগজ', en: 'Repay + other docs' } as L },
+  { amount: 50000, status: 'locked' as const, label: { bn: 'শোধ + পাঁচটিই', en: 'Repay + all five' } as L },
 ]
 
 export const payoutNote: L = {

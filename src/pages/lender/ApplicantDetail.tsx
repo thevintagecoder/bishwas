@@ -315,6 +315,7 @@ function DocsSection({ id }: { id: string }) {
     <section className="rounded-[14px] border border-mist p-5">
       <h2 className="text-lg font-semibold text-ink">{t(S.docsTitle)}</h2>
       <p className="text-sm text-slate">{t(S.docsSub)}</p>
+      <p className="mt-2 text-sm font-semibold text-ink">{t(docsFootnote.ruleLender)}</p>
       <ul className="mt-4 divide-y divide-mist">
         {docTiers.map((tier, i) => (
           <li key={tier.id} className="grid gap-1 py-3 sm:grid-cols-[1.1fr_1.6fr_auto] sm:items-center sm:gap-4">

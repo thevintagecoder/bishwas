@@ -181,7 +181,7 @@ export const link = s({
   banner: { bn: 'যত বেশি কাগজ, তত বড় ঋণসীমা। নিজের নামে বিল নেই? বাড়িওয়ালার কপিই যথেষ্ট। ঐচ্ছিক কাগজ না থাকলে স্কোর কখনো কমে না।', en: "More documents, a larger loan limit. No bills in your name? Your landlord's copies work. A missing optional document never lowers your score." },
   docsAllow: { bn: 'আপনার কাগজে সর্বোচ্চ', en: 'Your documents allow up to' },
   stepNow: { bn: 'এখনকার ধাপ', en: 'Current step' },
-  stepHint: { bn: 'এই ঋণ সময়মতো শোধ করলে পরের ধাপ খুলবে।', en: 'Repay this loan on time to move up.' },
+  stepHint: { bn: 'এই ঋণ সময়মতো শোধ করলে ৳১০,০০০-এর ধাপ খুলবে।', en: 'Repay this loan on time to reach the ৳10,000 step.' },
   nextUnlock: { bn: 'অন্যান্য কাগজ যোগ করলে খুলবে', en: 'Add other documents to unlock' },
   gives: { bn: 'যা দেবেন', en: 'What you give' },
   howUsed: { bn: 'কীভাবে কাজে লাগে', en: 'How we use it' },
@@ -251,7 +251,7 @@ export const loansS = s({
   over: { bn: 'মাসে', en: 'months' },
   fixed: { bn: 'নির্দিষ্ট দাম · সুদ নেই', en: 'Fixed price · no interest' },
   ladder: { bn: 'ঋণের সিঁড়ি', en: 'Loan ladder' },
-  ladderSub: { bn: 'সময়মতো শোধ আর বেশি কাগজে পরের ধাপ খোলে।', en: 'On-time repayment and more documents unlock the next step.' },
+  ladderSub: { bn: 'কাগজ ঠিক করে আপনার সর্বোচ্চ সীমা। সময়মতো শোধ করে আপনি সেই সীমা পর্যন্ত উঠবেন।', en: 'Documents set your maximum. On-time repayment moves you up to it.' },
   ladderDocs: { bn: 'কোন কাগজে কত ঋণসীমা, দেখুন', en: 'See which documents raise your limit' },
 })
 

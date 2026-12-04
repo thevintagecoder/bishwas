@@ -83,8 +83,8 @@ export default function Loans() {
                   <Fig label={`${t(S.payBack)} · ${n(o.months)} ${t(S.over)}`} value={tk(o.total)} big />
                 </dl>
                 <p className="mt-3 text-base leading-relaxed text-ink">{t(o.summary)}</p>
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-slate">
-                  <HeartHandshake size={15} className="text-blue-700" /> {t(o.note)}
+                <p className="mt-2 flex items-start gap-1.5 text-sm text-slate">
+                  <HeartHandshake size={15} className="mt-0.5 shrink-0 text-blue-700" /> {t(o.note)}
                 </p>
                 <ApplyButton applied={applied === o.id} onApply={() => setApplied(o.id)} label={t(S.apply)} done={t(S.applied)} />
               </Card>

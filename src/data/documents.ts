@@ -115,6 +115,8 @@ export const rahimaDocs = {
 }
 
 export const docsFootnote = {
+  rule: { bn: 'কাগজ ঠিক করে আপনার সর্বোচ্চ সীমা। সময়মতো শোধ করে আপনি সেই সীমা পর্যন্ত উঠবেন।', en: 'Documents set your maximum. On-time repayment moves you up to it.' } as L,
+  ruleLender: { bn: 'কাগজ সর্বোচ্চ সীমা ঠিক করে; সময়মতো শোধের রেকর্ডে ঋণগ্রহীতা সেই সীমা পর্যন্ত ধাপে ধাপে ওঠেন।', en: 'Documents set the maximum; on-time repayment moves the borrower up to it, one step at a time.' } as L,
   top: { bn: '৳৫০,০০০-এর জন্য পাঁচটিই লাগবে, সাথে আগের ঋণ সময়মতো শোধের রেকর্ড। শেষ সিদ্ধান্ত সবসময় অংশীদার ঋণদাতার।', en: '৳50,000 needs all five, plus on-time repayment of earlier loans. The partner lender always makes the final call.' } as L,
   fifty: { bn: '৳৫০,০০০-এর জন্য পাঁচটিই লাগবে, সাথে আগের ঋণ সময়মতো শোধের রেকর্ড।', en: '৳50,000 needs all five, plus on-time repayment of earlier loans.' } as L,
   pilot: { bn: 'এই সীমাগুলো পাইলটের জন্য; প্রতিটি ঋণদাতা বদলাতে পারেন।', en: 'Limits shown are pilot settings and can be tuned per lender.' } as L,

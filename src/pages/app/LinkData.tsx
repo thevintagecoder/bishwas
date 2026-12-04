@@ -29,6 +29,7 @@ export default function LinkData() {
 
       {/* Rahima's limit, typed in */}
       <div className="grid grid-cols-2 gap-3 rounded-[14px] bg-ink p-4 text-white">
+        <p className="col-span-2 font-semibold leading-snug text-white">{t(docsFootnote.rule)}</p>
         <div>
           <div className="text-xs text-blue-300">{t(S.docsAllow)}</div>
           <div className="font-serif text-2xl font-semibold">{tk(rahimaDocs.ceiling)}</div>
